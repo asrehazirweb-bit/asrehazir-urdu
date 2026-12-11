@@ -361,3 +361,19 @@
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
+/* Nastaliq letters hang far below the line. Clamped text hides everything
+   outside its box, so give every clamped line enough height that the
+   bottom of the letters is never cut off. */
+[class*="line-clamp-"] {
+  line-height: 2.2 !important;
+  padding-top: 0.1em;
+}
+
+/* Article body: extra space between lines (pasted text can carry its own
+   tighter line height, so this wins over it) */
+.article-content,
+.article-content p,
+.article-content span,
+.article-content li {
+  line-height: 2.7 !important;
+}
